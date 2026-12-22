@@ -1,8 +1,21 @@
 @use '../helpers/to-number' as *
+@use 'sass:list'
 @use 'sass:string'
+
+@function accepts-auto($prop)
+    @return string.index($prop, margin) == 1 or list.index(top left right bottom width height min-width min-height, $prop) != null
+
+@function accepts-negative($prop)
+    @return string.index($prop, margin) == 1 or list.index(top left right bottom letter-spacing, $prop) != null
 
 @mixin eval-size($prop, $size)
     $size: '#{$size}'
+    // A browser drops `font-size: auto` (fsa) and `padding: -5px` (p5n): the
+    // class would silently do nothing.
+    @if $size == a and not accepts-auto($prop)
+        @error 'Invalid size [#{$size}] for #{$prop}'
+    @if (string.slice($size, -1) == n or string.slice($size, 1, 1) == '-') and not accepts-negative($prop)
+        @error 'Invalid size [#{$size}] for #{$prop}'
     @if $size == i // fsi
         #{$prop}: inherit
     @else if $size == a // wa

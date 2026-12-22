@@ -588,7 +588,11 @@ const table = {
 
 };
 
-const invalid = ['text-ellipsis', 'rot90', 'mm15', 'br4-left', 'bp50', 'minAxB', 'tl', 'w', 'ov', 'foo'];
+const invalid = [
+    'text-ellipsis', 'rot90', 'mm15', 'br4-left', 'bp50', 'minAxB', 'tl', 'w', 'ov', 'foo',
+    // sizes this property does not take
+    'fsa', 'lha', 'bra', 'gapa', 'max-wa', 'p5n', 'w5n', 'max-h-5', 'br5n',
+];
 
 describe('smcss', function () {
 
@@ -612,7 +616,7 @@ describe('smcss', function () {
     for (let a = invalid.slice(); a.length; ) {
         const expr = a.shift();
         it(expr + ' is rejected', async function () {
-            await assert.rejects(smcss(expr), /Invalid (number|expression)/);
+            await assert.rejects(smcss(expr), /Invalid (number|size|expression)/);
         });
     }
 
