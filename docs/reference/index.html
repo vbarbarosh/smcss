@@ -1119,31 +1119,48 @@ bottom: <span class="n">N</span>
 
     <h3 id="text-ellipsis">text-ellipsis</h3>
 
-    <div class="flex-row mi15">
-        <table>
-            <tbody>
-            <tr><th>ellipsis</th><td class="app-ff-roboto">Show single line of text, cut overflow with ellipsis</td></tr>
-            <tr><th>ellipsis2</th><td class="app-ff-roboto">
-                Show only two lines of text, cut overflow with ellipsis <strong>(line-height + max-height)</strong>.
-                <br>
-                <strong>Cons:</strong>
-                <br>
-                It's no allowed to use <code>padding-bottom</code> on elements with <code>ellipsis2</code>.
-                Text on it won't be hidden.
-            </td></tr>
-            </tbody>
-        </table>
-        <div class="flex-fluid mg5">
-            <div class="w200 ma p5 bs5 dashed ellipsis">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi, at deserunt dicta doloremque et facere harum hic incidunt, labore molestias nam nemo nisi pariatur placeat possimus quos reiciendis sed veniam?
+    <table>
+    <tbody>
+    <tr><th>ellipsis</th><td class="app-ff-roboto">One line; the rest is cut with an ellipsis.</td></tr>
+    <tr><th>ellipsis2</th><td class="app-ff-roboto">At most two lines. A line ends between words; only a word longer than the line, such as a link, is broken.</td></tr>
+    <tr><th>ellipsis3</th><td class="app-ff-roboto">The same with three lines.</td></tr>
+    </tbody>
+    </table>
+
+    <div class="flex-row flex-wrap gap15">
+        <div class="mg5">
+            <p><code>ellipsis</code></p>
+            <div class="w200 p10 dashed">
+                <div class="ellipsis">Responsive banners for every campaign of the season, in every language of the world</div>
             </div>
-            <div class="w200 ma p20 bs5 dashed ellipsis2">
-                <span class="green border db">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi, at deserunt dicta doloremque et facere harum hic incidunt, labore molestias nam nemo nisi pariatur placeat possimus quos reiciendis sed veniam?</span>
+        </div>
+        <div class="mg5">
+            <p><code>ellipsis2</code> words stay whole</p>
+            <div class="w200 p10 dashed">
+                <div class="ellipsis2">Responsive banners for every campaign of the season, in every language of the world</div>
             </div>
-            <div class="w200 ma p5 bs5 dashed">
-                <div class="ellipsis2">
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi, at deserunt dicta doloremque et facere harum hic incidunt, labore molestias nam nemo nisi pariatur placeat possimus quos reiciendis sed veniam?
-                </div>
+        </div>
+        <div class="mg5">
+            <p><code>ellipsis2</code> a long link breaks</p>
+            <div class="w200 p10 dashed">
+                <div class="ellipsis2">https://example.com/campaign/of/the/season/in/every/language/of/the/world</div>
+            </div>
+        </div>
+        <div class="mg5">
+            <p><code>ellipsis3</code></p>
+            <div class="w200 p10 dashed">
+                <div class="ellipsis3">Responsive banners for every campaign of the season, in every language of the world</div>
+            </div>
+        </div>
+    </div>
+
+    <p>Keep <code>padding-bottom</code> off <code>ellipsis2</code> and <code>ellipsis3</code>: the next line shows in it. Put the padding on a box around them, as above.</p>
+
+    <div class="flex-row">
+        <div class="mg5">
+            <p><code>p20 ellipsis2</code> a third line shows</p>
+            <div class="w200 p20 dashed ellipsis2">
+                <span class="db green">Responsive banners for every campaign of the season, in every language of the world</span>
             </div>
         </div>
     </div>
