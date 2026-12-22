@@ -24,7 +24,8 @@ bin/update-docs bin/build → regenerate docs/ from src/docs/*.php (needs PHP)
 bin/release     major|minor|patch, on master with a clean tree: npm version --no-git-tag-version →
                 update-docs → git add README.md package.json package-lock.json docs demos dist img →
                 commit "release vX.Y.Z" → tag → push → push --tags; the pushed tag runs
-                .github/workflows/npm-publish.yml: checks → npm publish → docs to GitHub Pages
+                .github/workflows/npm-publish.yml: checks → npm publish → docs to GitHub Pages;
+                stopped before the commit, it puts these files back
 ```
 
 - postcss runs autoprefixer only (`postcss.config.js`), browserslist defaults.

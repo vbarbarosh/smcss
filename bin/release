@@ -14,7 +14,7 @@ case "${1-}"  in
 major|minor|patch)
     ;;
 *)
-    echo usage: release 'major|minor|patch' 2>&1
+    echo usage: release 'major|minor|patch' >&2
     exit 1
     ;;
 esac
@@ -30,6 +30,17 @@ if test "`git branch --show-current`" != master; then
     exit 1
 fi
 
+# A release that stops before its commit (no php, no chrome, Ctrl+C) puts its
+# files back: left changed, they would get the next try refused
+files='README.md package.json package-lock.json docs demos dist img'
+function exit_restore()
+{
+    git restore --source=HEAD --staged --worktree -- $files
+    git clean -qfd -- docs dist
+    echo error: no release was made, the files are as they were >&2
+}
+trap exit_restore EXIT
+
 # Increase a version without committing it and making a tag
 npm version $1 --no-git-tag-version
 
@@ -38,8 +49,9 @@ bin/update-docs
 
 version=$(node -e 'console.log(require("./package.json").version)')
 
-git add README.md package.json package-lock.json docs demos dist img
+git add $files
 git commit -m "release v$version"
+trap - EXIT
 
 # Create a tag
 git tag v$version
