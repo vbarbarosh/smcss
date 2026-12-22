@@ -816,6 +816,26 @@
   font-size: 72px;
 }
 
+.n {
+  font-style: normal;
+}
+
+.i {
+  font-style: italic;
+}
+
+.q {
+  font-style: oblique;
+}
+
+.ii {
+  font-style: inherit;
+}
+
+.b {
+  font-weight: bold;
+}
+
 .xfw {
   font-weight: normal;
 }
@@ -38474,6 +38494,16 @@
 .theme-silver {
   color: #000;
   background: #ddd;
+}
+
+.hflip {
+  -webkit-transform: scale(-1, 1);
+          transform: scale(-1, 1);
+}
+
+.vflip {
+  -webkit-transform: scale(1, -1);
+          transform: scale(1, -1);
 }
 
 .scale20 {

@@ -19,8 +19,8 @@ describe('reference', function () {
     });
 
     it('has a row for every class', async function () {
-        const names = await reference_names();
-        const known = new RegExp(`^(${names.map(v => v.replace(/[NDAB]\b/g, '\\d+[npm]?')).join('|')})$`);
+        const rows = await reference_rows();
+        const known = new RegExp(`^(${rows.map(v => regexp_from_name(v.name)).join('|')})$`);
         const css = await fs_read_utf8(fs_path_join(root, 'dist', 'sm.css'));
         const classes = Array.from(new Set(css.match(/\.[a-z][\w-]*/g)), v => v.slice(1));
         const missing = classes.filter(v => !known.test(v));
@@ -30,18 +30,37 @@ describe('reference', function () {
 
     it('has no row the parser does not know', async function () {
         this.timeout(30000);
-        const names = await reference_names();
-        const tokens = names.map(v => v.replace(/[NDAB]\b/g, '5'));
+        const rows = await reference_rows();
+        const tokens = rows.map(v => v.name.replace(/[NDAB]\b/g, '5'));
         sass.compileString(`@use "index" as *; @include smx('${tokens.join(' ')}');`, {loadPaths: [root]});
+    });
+
+    it('says which rows are no class of the sheet', async function () {
+        const rows = await reference_rows();
+        const css = await fs_read_utf8(fs_path_join(root, 'dist', 'sm.css'));
+        const classes = css.match(/\.[a-z][\w-]*/g).join('\n');
+        const missing = rows.filter(v => !new RegExp(`^\\.${regexp_from_name(v.name)}$`, 'm').test(classes));
+        const marked = rows.filter(v => v.text.includes('in sm() only'));
+        assert.deepStrictEqual(missing.map(v => v.name), marked.map(v => v.name));
     });
 
 });
 
-// The names in the first column: `flex-row`, `mtN`, `expand-A-B`
-async function reference_names()
+// The rows of all sections: `flex-row`, `mtN`, `expand-A-B` and what the page says of them
+async function reference_rows()
 {
     const files = await fs_readdir(dir);
     const pages = await Promise.all(files.map(v => fs_read_utf8(fs_path_join(dir, v))));
-    const names = pages.join('').matchAll(/<tr><th>((?:(?!<\/?th>).)+)<\/th>(?!<th>)/g);
-    return Array.from(names, v => v[1].replace(/<[^>]*>/g, ''));
+    const rows = pages.join('').matchAll(/<tr><th>((?:(?!<\/?th>).)+)<\/th>(?!<th>)(.*?)<\/tr>/gs);
+    return Array.from(rows, v => ({name: text_from_html(v[1]), text: text_from_html(v[2])}));
+}
+
+function regexp_from_name(name)
+{
+    return name.replace(/[NDAB]\b/g, '\\d+[npm]?');
+}
+
+function text_from_html(html)
+{
+    return html.replace(/<[^>]*>/g, '');
 }

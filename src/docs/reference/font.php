@@ -6,7 +6,7 @@
     <tbody>
     <tr><th>xfs</th><td><code>font-size: inherit</code></td></tr>
     <tr><th>fs<span class="n">N</span></th><td><code>font-size: <span class="n">N</span></code></td></tr>
-    <tr><th>ls<span class="n">N</span></th><td><code>letter-spacing: <span class="n">N</span></code></td></tr>
+    <tr><th>ls<span class="n">N</span></th><td><code>letter-spacing: <span class="n">N</span></code> &mdash; in <code>sm()</code> only</td></tr>
     <tr><th>lh<span class="n">N</span></th><td><code>line-height: <span class="n">N</span></code></td></tr>
     <tr><th>n</th><td><code>font-style: normal</code></td></tr>
     <tr><th>i</th><td><code>font-style: italic</code></td></tr>
