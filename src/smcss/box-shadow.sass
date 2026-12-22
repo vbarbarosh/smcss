@@ -1,14 +1,24 @@
+@use 'helpers/to-number' as *
+
 // oP was taken by *opacity*
 //
 // og -- outer glow
 // ig -- inner glow
 
+// a blur is a number of pixels, zero or more: `isolate` is not an inner
+// glow of `olate`
+@function shadow-blur($size)
+    $size: to-number($size)
+    @if $size < 0
+        @error 'Invalid number [#{$size}]'
+    @return $size * 1px
+
 @mixin xbs
     box-shadow: none
 
 @mixin bs($size)
-    box-shadow: 0 0 #{$size}px rgba(0, 0, 0, 0.75)
+    box-shadow: 0 0 shadow-blur($size) rgba(0, 0, 0, 0.75)
 
 // Consider bsi5, bis5 for box-shadow inset
 @mixin is($size)
-    box-shadow: inset 0 0 #{$size}px rgba(0, 0, 0, 0.75)
+    box-shadow: inset 0 0 shadow-blur($size) rgba(0, 0, 0, 0.75)

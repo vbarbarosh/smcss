@@ -604,6 +604,8 @@ const invalid = [
     'fsa', 'lha', 'bra', 'gapa', 'max-wa', 'p5n', 'w5n', 'max-h-5', 'br5n',
     // zero takes no unit
     'w0p', 'max-h0p', 'lh0m',
+    // a word is not a blur
+    'isolate', 'bsfoo', 'bs-5',
     // the same point twice is that point: cb-cb is cb
     'abs-tl-tl', 'abs-ct-ct', 'abs-tr-tr', 'abs-cl-cl', 'abs-c-c', 'abs-cr-cr', 'abs-bl-bl', 'abs-cb-cb', 'abs-br-br',
     'fix-tl-tl', 'fix-ct-ct', 'fix-tr-tr', 'fix-cl-cl', 'fix-c-c', 'fix-cr-cr', 'fix-bl-bl', 'fix-cb-cb', 'fix-br-br',
