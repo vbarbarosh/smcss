@@ -527,3 +527,28 @@ input[type="submit"]:hover {
 .CodeMirror-scroll {
     min-height: 100px;
 }
+
+/* narrow screens ----------------------------------------------------- */
+
+@media (max-width: 700px) {
+    .app-header {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 8px 16px;
+    }
+
+    .app-nav {
+        order: 1;
+        width: 100%;
+        margin: 0 -12px;
+    }
+
+    /* .vsplit too: demo.css stands after this file and would show it again */
+    .app-side.vsplit {
+        display: none;
+    }
+
+    .app-content {
+        padding: 20px 16px 50vh;
+    }
+}
