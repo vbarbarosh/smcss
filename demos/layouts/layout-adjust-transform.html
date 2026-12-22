@@ -16,15 +16,15 @@ https://stackoverflow.com/q/60456419/1478566
 -->
 
 <div class="w500 ma mt50 p20 bs5 white flex-row-c">
-    <div class="border">
-        <div class="red w100 h100"></div>
+    <div id="container" class="border">
+        <div id="child" class="red w500 h300 scale20"></div>
     </div>
 </div>
 
 <script>
 function adjust()
 {
-    const contaienr = document.querySelector('#container');
+    const container = document.querySelector('#container');
     const child = document.querySelector('#child');
     const {width, height} = child.getBoundingClientRect();
     child.style.transformOrigin = 'top left';
