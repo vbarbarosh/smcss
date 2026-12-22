@@ -43,6 +43,19 @@ the current selector) and `smx()` (emit classes).
 
 ## Examples
 
+### Numbers
+
+A size is a number of pixels. A letter after it changes that: `p` is percent,
+`m` is tenths of an em, `n` is minus. Zero takes no letter.
+
+    w200     width: 200px
+    w50p     width: 50%
+    lh15m    line-height: 1.5em
+    mt10n    margin-top: -10px
+
+The ready sheet has the numbers listed in [demos/sm.sass](demos/sm.sass);
+`sm()` takes any number.
+
 ### Splitting space
 
 `hsplit` and `vsplit` split a container horizontally or vertically (but not

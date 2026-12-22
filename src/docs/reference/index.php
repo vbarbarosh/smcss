@@ -96,6 +96,18 @@ echo -e "@use '@vbarbarosh/smcss' as *\n.foo\n\t@include sm('w100 h100 red')" > 
 sass -I node_modules a.sass > a.css
 </pre>
 
+            <h2>Numbers</h2>
+            <p>A size <span class="n">N</span> is a number of pixels. A letter after it changes that: <strong>p</strong> is percent, <strong>m</strong> is tenths of an em, <strong>n</strong> is minus. Zero takes no letter.</p>
+            <table>
+            <tbody>
+            <tr><th>w200</th><td><code>width: 200px</code></td></tr>
+            <tr><th>w50p</th><td><code>width: 50%</code></td></tr>
+            <tr><th>lh15m</th><td><code>line-height: 1.5em</code></td></tr>
+            <tr><th>mt10n</th><td><code>margin-top: -10px</code></td></tr>
+            </tbody>
+            </table>
+            <p>The ready sheet has the numbers listed in <a class="u" href="https://github.com/vbarbarosh/smcss/blob/master/demos/sm.sass">demos/sm.sass</a>; <code>sm()</code> takes any number.</p>
+
             <?php include 'background.php' ?>
             <?php include 'border.php' ?>
             <?php include 'box-shadow.php' ?>
