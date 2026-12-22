@@ -545,6 +545,10 @@ const table = {
     'max-h': '.foo { max-height: 100%; }',
     'min-w': '.foo { min-width: 100%; }',
     'min-h': '.foo { min-height: 100%; }',
+    'max-ww': '.foo { max-width: 100%; }',
+    'max-hh': '.foo { max-height: 100%; }',
+    'min-ww': '.foo { min-width: 100%; }',
+    'min-hh': '.foo { min-height: 100%; }',
     'max-w200': '.foo { max-width: 200px; }',
     'max-h200': '.foo { max-height: 200px; }',
     'min-w200': '.foo { min-width: 200px; }',
@@ -602,6 +606,8 @@ const invalid = [
     'text-ellipsis', 'rot90', 'mm15', 'br4-left', 'bp50', 'minAxB', 'tl', 'w', 'ov', 'foo',
     // sizes this property does not take
     'fsa', 'lha', 'bra', 'gapa', 'max-wa', 'p5n', 'w5n', 'max-h-5', 'br5n',
+    // the full width is no height, no margin, no font size
+    'wh', 'hw', 'min-wh', 'max-hw', 'mth', 'tw', 'fsw', 'lhh', 'maxw',
     // zero takes no unit
     'w0p', 'max-h0p', 'lh0m',
     // a word is not a blur

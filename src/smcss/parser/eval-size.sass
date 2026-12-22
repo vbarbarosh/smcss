@@ -8,6 +8,11 @@
 @function accepts-negative($prop)
     @return string.index($prop, margin) == 1 or list.index(top left right bottom letter-spacing, $prop) != null
 
+@function accepts-full($prop, $size)
+    @if $size == w
+        @return list.index(width min-width max-width, $prop) != null
+    @return list.index(height min-height max-height, $prop) != null
+
 @mixin eval-size($prop, $size)
     $size: '#{$size}'
     // A browser drops `font-size: auto` (fsa) and `padding: -5px` (p5n): the
@@ -20,6 +25,10 @@
     // no height of its own `max-height: 0%` (max-h0p) is no limit at all.
     @if list.index('0p' '0m' '0%', $size) != null
         @error 'Invalid size [#{$size}] for #{$prop}: zero takes no unit'
+    // `ww` is the full width and `hh` the full height. In any other class the
+    // letter is a slip: `mth` would be a margin of 100%.
+    @if ($size == w or $size == h) and not accepts-full($prop, $size)
+        @error 'Invalid size [#{$size}] for #{$prop}'
     @if $size == i // fsi
         #{$prop}: inherit
     @else if $size == a // wa
