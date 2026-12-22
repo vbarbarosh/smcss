@@ -29,9 +29,10 @@ rainbow-colored children".
    - `hsplit` / `vsplit` + `fluid` / `shrink` / `grow` — app-shell splitting
      where children are inflexible by default and `fluid` takes the remainder.
    - `abs-XX[-YY]` / `fix-XX[-YY]` — a full two-part anchoring grammar:
-     first part = which point of the parent, second part = which point of the
-     element (e.g. `abs-tl-br` pins the element's bottom-right to the parent's
-     top-left). ~9×9 combinations for both `absolute` and `fixed`.
+     first part = which point of the element, second part = which point of the
+     parent (e.g. `abs-tl-br` pins the element's top-left to the parent's
+     bottom-right). The same point is never written twice: `abs-cb`, not
+     `abs-cb-cb`. 81 names each for `absolute` and `fixed`.
    - **Margin groups** `mgN`/`miN` (and `pgN`/`piN`) — gap between immediate
      children via `> :not(:last-child)`, predating CSS `gap`.
 3. **The `x` prefix means "remove/reset"**: `xm` (margin:0), `xborder`,

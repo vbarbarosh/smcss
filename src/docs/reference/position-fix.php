@@ -2,6 +2,8 @@
 
     <h3 id="position-fix">position-fix</h3>
 
+    <p>The names of <a href="#position-abs"><strong>position-abs</strong></a>, in the window instead of the parent.</p>
+
     <table>
     <tbody>
     <tr><th>fix-f</th></tr>

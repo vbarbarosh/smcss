@@ -3,6 +3,25 @@
     <h3 id="position-abs">position-abs</h3>
 
     <div class="flex-row mi15">
+        <div>
+            <table>
+            <tbody>
+            <tr><th>tl</th><th>ct</th><th>tr</th></tr>
+            <tr><th>cl</th><th>c</th><th>cr</th></tr>
+            <tr><th>bl</th><th>cb</th><th>br</th></tr>
+            </tbody>
+            </table>
+        </div>
+        <div>
+            <p><strong>abs-tl-br</strong> &mdash; the point <strong>tl</strong> of the element on the point <strong>br</strong> of its parent. The element comes first.</p>
+            <p><strong>abs-cb</strong> &mdash; the same point of both. It is never written twice: there is no <span class="nowrap">abs-cb-cb</span>.</p>
+            <p><strong>abs-f</strong> &mdash; the whole parent; <strong class="nowrap">abs-t</strong>, <strong class="nowrap">abs-b</strong>, <strong class="nowrap">abs-l</strong>, <strong class="nowrap">abs-r</strong> &mdash; along its whole side.</p>
+        </div>
+    </div>
+
+    <p>The parent is the nearest box with a position of its own, such as <strong>rel</strong>. Below, the element is green and the parent is blue.</p>
+
+    <div class="flex-row mi15">
         <table>
         <tbody>
         <tr><th>abs-f</th></tr>

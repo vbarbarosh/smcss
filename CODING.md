@@ -5,6 +5,32 @@ in [README.md](README.md) for the build/test/release scripts.
 [RULES.md](RULES.md) is the imported vbarbarosh/rules index, the rules
 every project follows; this file adds what is particular to smcss.
 
+## Class names
+
+### `abs-*` and `fix-*`
+
+A box has nine points:
+
+    tl  ct  tr
+    cl  c   cr
+    bl  cb  br
+
+- **`abs-XX-YY` puts the point `XX` of the element on the point `YY` of its
+  parent.** The element comes first: `abs-tl-br` is the element's top left
+  corner on the parent's bottom right corner. The parent is the nearest box
+  with a position of its own, such as `rel`.
+- **`abs-XX` is the same point of both:** `abs-cb` puts the middle of the
+  element's bottom edge on the middle of the parent's bottom edge.
+- **The same point is never written twice.** `cb-cb` is `cb`, so there is no
+  `abs-cb-cb`, no `abs-c-c` and no `abs-tl-tl`; the parser refuses them. A
+  class found under such a name is removed, not corrected.
+- `abs-f` covers the whole parent; `abs-t`, `abs-b`, `abs-l` and `abs-r`
+  stretch along its whole top, bottom, left or right side.
+- `fix-*` has the same names, in the window instead of the parent.
+
+Every pair is there already. `test/index.js` works out from the CSS where
+each name puts the element, and fails when that is not the place it says.
+
 ## Sass
 
 ### Module system

@@ -32,7 +32,7 @@ Authoritative sources: `test/index.js` table (semantics), `demos/sm.sass`
 - display: `xd db di dib dt dtc`
 - position: `stat rel abs fix sticky sticky-{t,l,r,b}`
 - anchoring: `abs-f abs-t abs-b abs-l abs-r abs-c abs-ct abs-cb abs-cl abs-cr`
-  plus two-part `abs-<parent>-<self>` for all corner/center-edge pairs;
+  plus two-part `abs-<self>-<parent>` for all corner/center-edge pairs;
   the whole grammar duplicated as `fix-*`; offsets `tN lN bN rN`, `ta la ba ra`,
   `l50p`, `tlbr[N]`
 - flex: `flex-row flex-col` (+`-rev`), `iflex-*` inline variants,

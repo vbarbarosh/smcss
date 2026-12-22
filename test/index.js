@@ -24,6 +24,18 @@ async function cssmin(css)
     return csso.minify(css).css;
 }
 
+// where the css puts a 20x10 element in a 200x100 parent
+function spot_from_css(css)
+{
+    const value_by_prop = Object.fromEntries(postcss.parse(css).first.nodes.map(v => [v.prop, v.value]));
+    const {top, right, bottom, left, transform = 'translate(0, 0)'} = value_by_prop;
+    const [x, y] = transform.match(/-?\d+/g).map(v => parseInt(v)/100);
+    return {
+        left: x*20 + (left ? parseInt(left)*2 : 200 - 20 - parseInt(right)*2),
+        top: y*10 + (top ? parseInt(top) : 100 - 10 - parseInt(bottom)),
+    };
+}
+
 const table = {
     // align
     'l': '.foo { text-align: left; }',
@@ -593,8 +605,16 @@ const invalid = [
     // zero takes no unit
     'w0p', 'max-h0p', 'lh0m',
     // the same point twice is that point: cb-cb is cb
-    'abs-cb-cb', 'fix-cb-cb', 'abs-ct-ct',
+    'abs-tl-tl', 'abs-ct-ct', 'abs-tr-tr', 'abs-cl-cl', 'abs-c-c', 'abs-cr-cr', 'abs-bl-bl', 'abs-cb-cb', 'abs-br-br',
+    'fix-tl-tl', 'fix-ct-ct', 'fix-tr-tr', 'fix-cl-cl', 'fix-c-c', 'fix-cr-cr', 'fix-bl-bl', 'fix-cb-cb', 'fix-br-br',
 ];
+
+// the nine points of a box, as parts of its width and height
+const point_by_name = {
+    tl: [0, 0], ct: [0.5, 0], tr: [1, 0],
+    cl: [0, 0.5], c: [0.5, 0.5], cr: [1, 0.5],
+    bl: [0, 1], cb: [0.5, 1], br: [1, 1],
+};
 
 describe('smcss', function () {
 
@@ -621,6 +641,26 @@ describe('smcss', function () {
             await assert.rejects(smcss(expr), /Invalid (number|size|expression)/);
         });
     }
+
+    // abs-XX-YY puts the point XX of the element on the point YY of its
+    // parent, abs-XX is the same point of both; the table has every such
+    // name and no other
+    it('abs-* and fix-* stand where the name says', async function () {
+        const actual = {};
+        const expected = {};
+        for (const expr of Object.keys(table).filter(v => /^(abs|fix)-(?![ftblr]$)/.test(v))) {
+            actual[expr] = spot_from_css(table[expr]);
+        }
+        for (const [xx, [element_x, element_y]] of Object.entries(point_by_name)) {
+            for (const [yy, [parent_x, parent_y]] of Object.entries(point_by_name)) {
+                const name = (xx == yy) ? xx : `${xx}-${yy}`;
+                const spot = {left: parent_x*200 - element_x*20, top: parent_y*100 - element_y*10};
+                expected[`abs-${name}`] = spot;
+                expected[`fix-${name}`] = spot;
+            }
+        }
+        assert.deepStrictEqual(actual, expected);
+    });
 
     // sass 1.104 writes negative zero as `-0px`; csso hides it from the table above
     it('t0n is 0px, not -0px', async function () {

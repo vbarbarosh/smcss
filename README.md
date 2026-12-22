@@ -91,6 +91,22 @@ which also spaces wrapped rows.
     <!-- center children of a flex row; also: cl, cr, ct, cb, tl, tr, bl, br -->
     <div class="w300 h100 flex-row-c">...</div>
 
+### Placing one point on another
+
+    <!-- one point, the same of both: a button in the top right corner -->
+    <div class="rel">
+        <button class="abs-tr">×</button>
+    </div>
+
+    <!-- two points, the element's, then the parent's: a menu under its button -->
+    <div class="rel">
+        <button>Menu</button>
+        <div class="abs-tl-bl">...</div>
+    </div>
+
+The points are `tl ct tr`, `cl c cr` and `bl cb br`. The same point is never
+written twice: `abs-cb`, not `abs-cb-cb`. `fix-*` does the same in the window.
+
 ### Truncating text
 
     <div class="w200 ellipsis">one line, then …</div>
