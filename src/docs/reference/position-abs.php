@@ -67,7 +67,6 @@
         <tr><th>abs-cb</th></tr>
         <tr><th>abs-cb-c</th></tr>
         <tr><th>abs-cb-ct</th></tr>
-        <tr><th>abs-cb-cb</th></tr>
         <tr><th>abs-cb-cl</th></tr>
         <tr><th>abs-cb-cr</th></tr>
         <tr><th>abs-cb-tl</th></tr>

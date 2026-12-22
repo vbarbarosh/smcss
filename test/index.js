@@ -378,7 +378,6 @@ const table = {
     'abs-cb': '.foo { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 0); }',
     'abs-cb-c': '.foo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); }',
     'abs-cb-ct': '.foo { position: absolute; top: 0; left: 50%; transform: translate(-50%, -100%); }',
-    'abs-cb-cb': '.foo { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, -100%); }',
     'abs-cb-cl': '.foo { position: absolute; top: 50%; left: 0; transform: translate(-50%, -100%); }',
     'abs-cb-cr': '.foo { position: absolute; top: 50%; right: 0; transform: translate(50%, -100%); }',
     'abs-cb-tl': '.foo { position: absolute; top: 0; left: 0; transform: translate(-50%, -100%); }',
@@ -465,7 +464,6 @@ const table = {
     'fix-cb': '.foo { position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 0); }',
     'fix-cb-c': '.foo { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -100%); }',
     'fix-cb-ct': '.foo { position: fixed; top: 0; left: 50%; transform: translate(-50%, -100%); }',
-    'fix-cb-cb': '.foo { position: fixed; left: 50%; bottom: 0; transform: translate(-50%, -100%); }',
     'fix-cb-cl': '.foo { position: fixed; top: 50%; left: 0; transform: translate(-50%, -100%); }',
     'fix-cb-cr': '.foo { position: fixed; top: 50%; right: 0; transform: translate(50%, -100%); }',
     'fix-cb-tl': '.foo { position: fixed; top: 0; left: 0; transform: translate(-50%, -100%); }',
@@ -594,6 +592,8 @@ const invalid = [
     'fsa', 'lha', 'bra', 'gapa', 'max-wa', 'p5n', 'w5n', 'max-h-5', 'br5n',
     // zero takes no unit
     'w0p', 'max-h0p', 'lh0m',
+    // the same point twice is that point: cb-cb is cb
+    'abs-cb-cb', 'fix-cb-cb', 'abs-ct-ct',
 ];
 
 describe('smcss', function () {

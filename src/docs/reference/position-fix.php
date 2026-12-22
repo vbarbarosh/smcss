@@ -66,7 +66,6 @@
     <tr><th>fix-cb</th></tr>
     <tr><th>fix-cb-c</th></tr>
     <tr><th>fix-cb-ct</th></tr>
-    <tr><th>fix-cb-cb</th></tr>
     <tr><th>fix-cb-cl</th></tr>
     <tr><th>fix-cb-cr</th></tr>
     <tr><th>fix-cb-tl</th></tr>

@@ -34097,14 +34097,6 @@
           transform: translate(-50%, -100%);
 }
 
-.abs-cb-cb {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  -webkit-transform: translate(-50%, -100%);
-          transform: translate(-50%, -100%);
-}
-
 .abs-cb-cl {
   position: absolute;
   top: 50%;
@@ -34763,14 +34755,6 @@
   position: fixed;
   top: 0;
   left: 50%;
-  -webkit-transform: translate(-50%, -100%);
-          transform: translate(-50%, -100%);
-}
-
-.fix-cb-cb {
-  position: fixed;
-  left: 50%;
-  bottom: 0;
   -webkit-transform: translate(-50%, -100%);
           transform: translate(-50%, -100%);
 }
