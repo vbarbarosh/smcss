@@ -52,6 +52,7 @@
                 <li><a href="#display-grid">display-grid</a></li>
                 <li><a href="#expand">expand</a></li>
                 <li><a href="#float">float</a></li>
+                <li><a href="#font">font</a></li>
                 <li><a href="#gap">gap</a></li>
                 <li><a href="#list">list</a></li>
                 <li><a href="#margin">margin</a></li>

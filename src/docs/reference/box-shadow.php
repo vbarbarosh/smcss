@@ -1,6 +1,6 @@
 <div class="mg15">
 
-    <h3 id="shadow">shadow</h3>
+    <h3 id="box-shadow">box-shadow</h3>
 
     <table>
     <tbody>
