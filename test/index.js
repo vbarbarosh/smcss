@@ -644,4 +644,13 @@ describe('sync', function () {
         assert.strictEqual(actual, expected);
     });
 
+    // a list pasted twice hides the one that belongs there: min-h0..100
+    // stood in the place of min-h0p..100p
+    it('dist/sm.css has every class once', async function () {
+        const css = await fs_read_utf8(fs_path_join(__dirname, '..', 'dist', 'sm.css'));
+        const selectors = postcss.parse(css).nodes.filter(v => v.type == 'rule').map(v => v.selector);
+        const seen = new Set();
+        assert.deepStrictEqual(selectors.filter(v => seen.has(v) || !seen.add(v)), []);
+    });
+
 });
