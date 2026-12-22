@@ -7,6 +7,9 @@ closed — every finding fixed, resolved, or shelved with measurements. Each
 note below carries an addendum banner listing what changed since it was
 written; the bodies are left as the point-in-time record.
 
+**2026/12/22:** the [audit of v2.0.1](audit-2026-12-22.md) — what was found
+and fixed, what was left as it is and why.
+
 1. [Purpose & core concept](01-purpose-and-concept.md) — what smcss is, the
    token grammar, how it differs from Tailwind/Tachyons.
 2. [Architecture & source map](02-architecture.md) — modules → parser →
