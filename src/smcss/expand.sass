@@ -30,9 +30,13 @@
 // expand3x4 --> expand(3, 4) height=width*3/4
 
 @mixin expand($width, $height)
+    $width: to-number($width)
+    $height: to-number($height)
+    @if $width <= 0 or $height < 0
+        @error 'Invalid expression [expand-#{$width}-#{$height}]'
     @include db     // Very often target of this class will be A element
     @include rel    // Almost always children will be absolutely positioned
     &:before
         @include db
         content: ''
-        padding-top: math.div(to-number($height), to-number($width)) * 100%
+        padding-top: math.div($height, $width) * 100%

@@ -16,6 +16,8 @@
 
 @mixin grid($cols)
     $cols: to-number($cols)
+    @if $cols < 1
+        @error 'Invalid number [#{$cols}]'
     @for $col-size from 1 through $cols
         & > .col#{$col-size}
             width: math.div($col-size, $cols) * 100%

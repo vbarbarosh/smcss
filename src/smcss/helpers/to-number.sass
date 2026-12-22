@@ -11,7 +11,7 @@
     @if meta.type-of($value) == 'number'
         @return $value
     @else if meta.type-of($value) != 'string'
-        $_: log('Value for `to-number` should be a number or a string.')
+        @error 'Value for `to-number` should be a number or a string.'
 
     $result: 0
     $digits: 0
@@ -27,8 +27,10 @@
 
         // A letter where a digit belongs is a misspelled token, not a unit:
         // `rot90` (rotate90), `mm15`, `text-ellipsis` (ellipsis) all end
-        // here. Fail loudly instead of emitting `right: ot90px`.
-        @if not (list.index(map.keys($numbers), $character) or $character == '.')
+        // here, and so do a second dot and a dot at the end. Fail loudly
+        // instead of emitting `right: ot90px`.
+        $dot: $character == '.' and $digits == 0 and $i < string.length($value)
+        @if not (list.index(map.keys($numbers), $character) or $dot)
             @error 'Invalid number [#{$value}]'
 
         @if $character == '.'

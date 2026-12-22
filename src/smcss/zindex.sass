@@ -3,6 +3,8 @@
 
 // z1, z2, z1n, z2n, z3n
 @mixin z($index)
+    @if string.index($index, '.')
+        @error 'Invalid number [#{$index}]'
     @if string.length($index) > 1 and string.slice($index, -1) == n
         z-index: to-number(string.slice($index, 1, -2)) * -1
     @else

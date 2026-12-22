@@ -15,7 +15,7 @@ async function scss(s)
 
 async function smcss(expr)
 {
-    const css = await scss('@use "../src/smcss/parser/smcss" as *;\n.foo{@include smcss(' + expr + ');}');
+    const css = await scss('@use "../src/smcss/parser/smcss" as *;\n.foo{@include smcss("' + expr + '");}');
     return cssmin(css);
 }
 
@@ -606,6 +606,8 @@ const invalid = [
     'w0p', 'max-h0p', 'lh0m',
     // a word is not a blur
     'isolate', 'bsfoo', 'bs-5',
+    // two dots, a dot at the end, half a layer, no columns, no width
+    'w1.2.3', 'w5.', 'z1.5', 'grid0', 'expand-0-1',
     // the same point twice is that point: cb-cb is cb
     'abs-tl-tl', 'abs-ct-ct', 'abs-tr-tr', 'abs-cl-cl', 'abs-c-c', 'abs-cr-cr', 'abs-bl-bl', 'abs-cb-cb', 'abs-br-br',
     'fix-tl-tl', 'fix-ct-ct', 'fix-tr-tr', 'fix-cl-cl', 'fix-c-c', 'fix-cr-cr', 'fix-bl-bl', 'fix-cb-cb', 'fix-br-br',
