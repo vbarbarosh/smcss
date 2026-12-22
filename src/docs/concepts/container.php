@@ -13,6 +13,6 @@
         <li>margin, padding</li>
     </ul>
 
-    <p>Only containers are responsible for managing this properties.</p>
+    <p>Only containers are responsible for managing these properties.</p>
 
 </div>

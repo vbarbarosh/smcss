@@ -3,11 +3,11 @@
     <h3 id="margin-group">Margin Group</h3>
 
     <p>Margin group &mdash; is a way to distribute space among immediate children.
-    Technically, its a class on an element which will set
+    Technically, it's a class on an element which will set
     <code>margin-bottom</code> (or <code>margin-right</code>) on each of
     its immediate children except the last one.</p>
 
-    <p>Block-level margin group <strong>mg<snap class="n">N</snap></strong></p>
+    <p>Block-level margin group <strong>mg<span class="n">N</span></strong></p>
 
     <div class="flex-row border silver mi15">
         <div class="w25p">

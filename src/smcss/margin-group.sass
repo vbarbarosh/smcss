@@ -1,6 +1,6 @@
 @use 'parser/eval-size' as *
 
-// There is several ways to implement margin groups.
+// There are several ways to implement margin groups.
 //
 // 1. `.mi5 > * + * { margin-left: 5px; }`
 //
@@ -9,12 +9,10 @@
 // 3. `.mi5 > :not(:last-child) { margin-right: 5px; }`
 //    This method allows wrapping elements.
 
-// Take a look at GROUPS.md
 @mixin mg($size)
     & > :not(:last-child) // :nth-child(n+2) // * + *
         @include eval-size(margin-bottom, $size)
 
-// Take a look at GROUPS.md
 @mixin mi($size)
     & > :not(:last-child) // :nth-child(n+2) // * + *
         @include eval-size(margin-right, $size)

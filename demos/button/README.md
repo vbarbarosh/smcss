@@ -1,4 +1,4 @@
-Unfortunatelly, buttons are more than span plus appearance.
+Unfortunately, buttons are more than span plus appearance.
 
 In general *button* can be treated as a special type of element which
 _always_ have non-standard *display* property without the possibility
