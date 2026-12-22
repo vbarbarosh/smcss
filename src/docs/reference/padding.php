@@ -4,7 +4,7 @@
 
     <table>
     <tbody>
-    <tr><th>xp</th><td><pre>margin: 0</pre></td></tr>
+    <tr><th>xp</th><td><pre>padding: 0</pre></td></tr>
     <tr><th>xpt</th><td><pre>padding-top: 0</pre></td></tr>
     <tr><th>xpl</th><td><pre>padding-left: 0</pre></td></tr>
     <tr><th>xpr</th><td><pre>padding-right: 0</pre></td></tr>

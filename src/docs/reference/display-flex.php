@@ -18,7 +18,7 @@
     <tr><th>flex-row-br</th><td></td></tr>
     <tr><th>flex-row-uniform</th><td><code>@include flex-row<br>&amp; > * { flex: 1; min-width: 0 }</code></td></tr>
     <tr><th>iflex-row-c</th><td><code>@include iflex-row<br>@include flex-center</code></td></tr>
-    <tr><th>flex-col</th><td><code>display: flex<br>flex-direction: col</code></td></tr>
+    <tr><th>flex-col</th><td><code>display: flex<br>flex-direction: column</code></td></tr>
     <tr><th>iflex-col</th><td><code>display: inline-flex<br>flex-direction: column</code></td></tr>
     <tr><th>flex-col-c</th><td></td></tr>
     <tr><th>flex-col-cl</th><td></td></tr>
@@ -33,7 +33,7 @@
     <tr><th>iflex-col-c</th><td><code>@include iflex-col<br>@include flex-center</code></td></tr>
     <tr><th>flex-wrap</th><td></td></tr>
     <tr><th>flex-nowrap</th><td></td></tr>
-    <tr><th>flex-wrap-r</th><td></td></tr>
+    <tr><th>flex-wrap-rev</th><td></td></tr>
     <tr><th>flex-center</th><td></td></tr>
     <tr><th>flex-align-start</th><td><code>align-items: flex-start</code></td></tr>
     <tr><th>flex-align-end</th><td><code>align-items: flex-end</code></td></tr>

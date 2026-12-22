@@ -102,7 +102,7 @@ sass -I node_modules a.sass > a.css
     <tr><th>xbg</th><td><code>background: none</code> <span class="dib w100 h20 dashed xbg"></span></td></tr>
     <tr><th>black</th><td><code>background: #000</code> <span class="dib w100 h20 dashed black"></td></tr>
     <tr><th>gray</th><td><code>background: #888</code> <span class="dib w100 h20 dashed gray"></td></tr>
-    <tr><th>silver</th><td><code>background: #ccc</code> <span class="dib w100 h20 dashed silver"></td></tr>
+    <tr><th>silver</th><td><code>background: #ddd</code> <span class="dib w100 h20 dashed silver"></td></tr>
     <tr><th>white</th><td><code>background: #fff</code> <span class="dib w100 h20 dashed white"></td></tr>
     <tr><th>red</th><td><code>background: #f88</code> <span class="dib w100 h20 dashed red"></td></tr>
     <tr><th>green</th><td><code>background: #8f8</code> <span class="dib w100 h20 dashed green"></td></tr>
@@ -326,7 +326,7 @@ sass -I node_modules a.sass > a.css
     <tr><th>flex-row-br</th><td></td></tr>
     <tr><th>flex-row-uniform</th><td><code>@include flex-row<br>&amp; > * { flex: 1; min-width: 0 }</code></td></tr>
     <tr><th>iflex-row-c</th><td><code>@include iflex-row<br>@include flex-center</code></td></tr>
-    <tr><th>flex-col</th><td><code>display: flex<br>flex-direction: col</code></td></tr>
+    <tr><th>flex-col</th><td><code>display: flex<br>flex-direction: column</code></td></tr>
     <tr><th>iflex-col</th><td><code>display: inline-flex<br>flex-direction: column</code></td></tr>
     <tr><th>flex-col-c</th><td></td></tr>
     <tr><th>flex-col-cl</th><td></td></tr>
@@ -341,7 +341,7 @@ sass -I node_modules a.sass > a.css
     <tr><th>iflex-col-c</th><td><code>@include iflex-col<br>@include flex-center</code></td></tr>
     <tr><th>flex-wrap</th><td></td></tr>
     <tr><th>flex-nowrap</th><td></td></tr>
-    <tr><th>flex-wrap-r</th><td></td></tr>
+    <tr><th>flex-wrap-rev</th><td></td></tr>
     <tr><th>flex-center</th><td></td></tr>
     <tr><th>flex-align-start</th><td><code>align-items: flex-start</code></td></tr>
     <tr><th>flex-align-end</th><td><code>align-items: flex-end</code></td></tr>
@@ -705,7 +705,7 @@ align-items: start
 
     <table>
     <tbody>
-    <tr><th>xp</th><td><pre>margin: 0</pre></td></tr>
+    <tr><th>xp</th><td><pre>padding: 0</pre></td></tr>
     <tr><th>xpt</th><td><pre>padding-top: 0</pre></td></tr>
     <tr><th>xpl</th><td><pre>padding-left: 0</pre></td></tr>
     <tr><th>xpr</th><td><pre>padding-right: 0</pre></td></tr>

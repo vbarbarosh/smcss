@@ -7,7 +7,7 @@
     <tr><th>xbg</th><td><code>background: none</code> <span class="dib w100 h20 dashed xbg"></span></td></tr>
     <tr><th>black</th><td><code>background: #000</code> <span class="dib w100 h20 dashed black"></td></tr>
     <tr><th>gray</th><td><code>background: #888</code> <span class="dib w100 h20 dashed gray"></td></tr>
-    <tr><th>silver</th><td><code>background: #ccc</code> <span class="dib w100 h20 dashed silver"></td></tr>
+    <tr><th>silver</th><td><code>background: #ddd</code> <span class="dib w100 h20 dashed silver"></td></tr>
     <tr><th>white</th><td><code>background: #fff</code> <span class="dib w100 h20 dashed white"></td></tr>
     <tr><th>red</th><td><code>background: #f88</code> <span class="dib w100 h20 dashed red"></td></tr>
     <tr><th>green</th><td><code>background: #8f8</code> <span class="dib w100 h20 dashed green"></td></tr>
