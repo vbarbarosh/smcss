@@ -12,6 +12,15 @@
             <tr><th>vm</th><td><code>vertical-align: middle</code></td></tr>
             <tr><th>vt</th><td><code>vertical-align: top</code></td></tr>
             <tr><th>vb</th><td><code>vertical-align: bottom</code></td></tr>
+            <tr><th>nowrap</th><td><code>white-space: nowrap</code></td></tr>
+            <tr><th>x</th><td><code>text-decoration: none</code></td></tr>
+            <tr><th>u</th><td><code>text-decoration: underline</code></td></tr>
+            <tr><th>o</th><td><code>text-decoration: overline</code></td></tr>
+            <tr><th>s</th><td><code>text-decoration: line-through</code></td></tr>
+            <tr><th>xx</th><td><code>text-transform: none</code></td></tr>
+            <tr><th>uc</th><td><code>text-transform: uppercase</code></td></tr>
+            <tr><th>lc</th><td><code>text-transform: lowercase</code></td></tr>
+            <tr><th>cc</th><td><code>text-transform: capitalize</code></td></tr>
             </tbody>
         </table>
         <div class="flex-fluid">

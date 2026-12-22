@@ -29,6 +29,7 @@
                 <div class="h20"></div>
             </div>
         </td></tr>
+    <tr><th>gradient</th><td><code>background: linear-gradient(to right, #f00 0%, #0f0 50%, #00f 100%)</code> <span class="dib w100 h20 dashed gradient"></span></td></tr>
     </tbody>
     </table>
 

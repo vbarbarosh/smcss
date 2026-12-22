@@ -4,14 +4,10 @@
 
     <table>
     <tbody>
-    <tr><th>expand</th><td><pre>
-@mixin expand($width, $height)
-    @include db     // Very often target of this class will be A element
-    @include rel    // Almost always children will be absolutely positioned
-    &:before
-        @include db
-        content: ''
-        padding-top: to-number($height) / to-number($width) * 100%
+    <tr><th>expand-<span class="n">A</span>-<span class="n">B</span></th><td><pre>
+display: block     // Very often target of this class will be A element
+position: relative // Almost always children will be absolutely positioned
+&:before { display: block; content: ''; padding-top: <span class="n">B</span> / <span class="n">A</span> * 100% }
 </pre></td></tr>
     </tbody>
     </table>

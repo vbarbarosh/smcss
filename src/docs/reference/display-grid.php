@@ -19,6 +19,10 @@ align-items: start
 & > :nth-child(1) { grid-row: 1 / span 2; margin: auto }
 & > :nth-child(2) { align-self: end }
 </pre></td></tr>
+    <tr><th>grid<span class="n">N</span></th><td><pre>
+// every K from 1 to <span class="n">N</span>
+& > .colK { width: K / <span class="n">N</span> * 100% }
+</pre></td></tr>
     </tbody>
     </table>
 

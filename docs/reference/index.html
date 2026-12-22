@@ -125,6 +125,7 @@ sass -I node_modules a.sass > a.css
                 <div class="h20"></div>
             </div>
         </td></tr>
+    <tr><th>gradient</th><td><code>background: linear-gradient(to right, #f00 0%, #0f0 50%, #00f 100%)</code> <span class="dib w100 h20 dashed gradient"></span></td></tr>
     </tbody>
     </table>
 
@@ -440,6 +441,10 @@ align-items: start
 & > :nth-child(1) { grid-row: 1 / span 2; margin: auto }
 & > :nth-child(2) { align-self: end }
 </pre></td></tr>
+    <tr><th>grid<span class="n">N</span></th><td><pre>
+// every K from 1 to <span class="n">N</span>
+& > .colK { width: K / <span class="n">N</span> * 100% }
+</pre></td></tr>
     </tbody>
     </table>
 
@@ -450,14 +455,10 @@ align-items: start
 
     <table>
     <tbody>
-    <tr><th>expand</th><td><pre>
-@mixin expand($width, $height)
-    @include db     // Very often target of this class will be A element
-    @include rel    // Almost always children will be absolutely positioned
-    &:before
-        @include db
-        content: ''
-        padding-top: to-number($height) / to-number($width) * 100%
+    <tr><th>expand-<span class="n">A</span>-<span class="n">B</span></th><td><pre>
+display: block     // Very often target of this class will be A element
+position: relative // Almost always children will be absolutely positioned
+&:before { display: block; content: ''; padding-top: <span class="n">B</span> / <span class="n">A</span> * 100% }
 </pre></td></tr>
     </tbody>
     </table>
@@ -561,10 +562,19 @@ align-items: start
     <table>
     <tbody>
     <tr><th>xm</th><td><pre>margin: 0</pre></td></tr>
+    <tr><th>xmv</th><td><pre>margin-top: 0<br>margin-bottom: 0</pre></td></tr>
+    <tr><th>xmh</th><td><pre>margin-left: 0<br>margin-right: 0</pre></td></tr>
     <tr><th>xmt</th><td><pre>margin-top: 0</pre></td></tr>
     <tr><th>xml</th><td><pre>margin-left: 0</pre></td></tr>
     <tr><th>xmr</th><td><pre>margin-right: 0</pre></td></tr>
     <tr><th>xmb</th><td><pre>margin-bottom: 0</pre></td></tr>
+    <tr><th>ma</th><td><pre>margin: auto</pre></td></tr>
+    <tr><th>mva</th><td><pre>margin-top: auto<br>margin-bottom: auto</pre></td></tr>
+    <tr><th>mha</th><td><pre>margin-left: auto<br>margin-right: auto</pre></td></tr>
+    <tr><th>mta</th><td><pre>margin-top: auto</pre></td></tr>
+    <tr><th>mla</th><td><pre>margin-left: auto</pre></td></tr>
+    <tr><th>mra</th><td><pre>margin-right: auto</pre></td></tr>
+    <tr><th>mba</th><td><pre>margin-bottom: auto</pre></td></tr>
     <tr><th>m<span class="n">N</span></th><td><pre>margin: <span class="n">N</span></pre></td></tr>
     <tr><th>mv<span class="n">N</span></th><td><pre>margin-top: <span class="n">N</span><br>margin-bottom: <span class="n">N</span></pre></td></tr>
     <tr><th>mh<span class="n">N</span></th><td><pre>margin-left: <span class="n">N</span><br>margin-right: <span class="n">N</span></pre></td></tr>
@@ -724,6 +734,8 @@ align-items: start
     <table>
     <tbody>
     <tr><th>xp</th><td><pre>padding: 0</pre></td></tr>
+    <tr><th>xpv</th><td><pre>padding-top: 0<br>padding-bottom: 0</pre></td></tr>
+    <tr><th>xph</th><td><pre>padding-left: 0<br>padding-right: 0</pre></td></tr>
     <tr><th>xpt</th><td><pre>padding-top: 0</pre></td></tr>
     <tr><th>xpl</th><td><pre>padding-left: 0</pre></td></tr>
     <tr><th>xpr</th><td><pre>padding-right: 0</pre></td></tr>
@@ -781,7 +793,13 @@ align-items: start
     <tr><th>abs</th><td><pre>position: absolute</pre></td></tr>
     <tr><th>fix</th><td><pre>position: fixed</pre></td></tr>
     <tr><th>sticky</th><td><pre>position: sticky</pre></td></tr>
-    <tr><th>tlbr<span class="n">[N=0]</span></th><td><pre>
+    <tr><th>tlbr</th><td><pre>
+top: 0
+left: 0
+right: 0
+bottom: 0
+</pre></td></tr>
+    <tr><th>tlbr<span class="n">N</span></th><td><pre>
 top: <span class="n">N</span>
 left: <span class="n">N</span>
 right: <span class="n">N</span>
@@ -1095,6 +1113,12 @@ bottom: <span class="n">N</span>
     <tbody>
     <tr><th>ww</th><td><pre>width: 100%</pre></td></tr>
     <tr><th>hh</th><td><pre>height: 100%</pre></td></tr>
+    <tr><th>wa</th><td><pre>width: auto</pre></td></tr>
+    <tr><th>ha</th><td><pre>height: auto</pre></td></tr>
+    <tr><th>min-ww</th><td><pre>min-width: 100%</pre></td></tr>
+    <tr><th>min-hh</th><td><pre>min-height: 100%</pre></td></tr>
+    <tr><th>max-ww</th><td><pre>max-width: 100%</pre></td></tr>
+    <tr><th>max-hh</th><td><pre>max-height: 100%</pre></td></tr>
     <tr><th>max-content</th><td><pre>width: max-content</pre></td></tr>
     <tr><th>w<span class="n">N</span></th><td><pre>width: <span class="n">N</span></pre></td></tr>
     <tr><th>h<span class="n">N</span></th><td><pre>height: <span class="n">N</span></pre></td></tr>
@@ -1120,6 +1144,15 @@ bottom: <span class="n">N</span>
             <tr><th>vm</th><td><code>vertical-align: middle</code></td></tr>
             <tr><th>vt</th><td><code>vertical-align: top</code></td></tr>
             <tr><th>vb</th><td><code>vertical-align: bottom</code></td></tr>
+            <tr><th>nowrap</th><td><code>white-space: nowrap</code></td></tr>
+            <tr><th>x</th><td><code>text-decoration: none</code></td></tr>
+            <tr><th>u</th><td><code>text-decoration: underline</code></td></tr>
+            <tr><th>o</th><td><code>text-decoration: overline</code></td></tr>
+            <tr><th>s</th><td><code>text-decoration: line-through</code></td></tr>
+            <tr><th>xx</th><td><code>text-transform: none</code></td></tr>
+            <tr><th>uc</th><td><code>text-transform: uppercase</code></td></tr>
+            <tr><th>lc</th><td><code>text-transform: lowercase</code></td></tr>
+            <tr><th>cc</th><td><code>text-transform: capitalize</code></td></tr>
             </tbody>
         </table>
         <div class="flex-fluid">

@@ -9,7 +9,13 @@
     <tr><th>abs</th><td><pre>position: absolute</pre></td></tr>
     <tr><th>fix</th><td><pre>position: fixed</pre></td></tr>
     <tr><th>sticky</th><td><pre>position: sticky</pre></td></tr>
-    <tr><th>tlbr<span class="n">[N=0]</span></th><td><pre>
+    <tr><th>tlbr</th><td><pre>
+top: 0
+left: 0
+right: 0
+bottom: 0
+</pre></td></tr>
+    <tr><th>tlbr<span class="n">N</span></th><td><pre>
 top: <span class="n">N</span>
 left: <span class="n">N</span>
 right: <span class="n">N</span>
