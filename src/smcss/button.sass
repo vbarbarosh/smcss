@@ -13,7 +13,10 @@
     // &:hover
     // &:active
     // &:hover:active
-    &:focus
+    // Hide the focus ring from the mouse only: with Tab it is the one sign of
+    // which button is active. :where keeps the weight of :focus, so a ring of
+    // a project's own, .btn:focus, still wins.
+    &:focus:where(:not(:focus-visible))
         outline: none // chrome
     &::-moz-focus-inner
         border: none

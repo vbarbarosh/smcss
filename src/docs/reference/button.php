@@ -4,7 +4,7 @@
 
     <table>
     <tbody>
-    <tr><th>xbutton</th><td>Reset any BUTTON styles. After it a BUTTON will have no look (e.g. just like DIV element).</td></tr>
+    <tr><th>xbutton</th><td>Reset any BUTTON styles. After it a BUTTON will have no look (e.g. just like DIV element). The focus ring shows for the keyboard only.</td></tr>
     </tbody>
     </table>
 

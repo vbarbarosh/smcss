@@ -7,7 +7,7 @@
   padding: 0;
   background: none;
 }
-.xbutton:focus {
+.xbutton:focus:where(:not(:focus-visible)) {
   outline: none;
 }
 .xbutton::-moz-focus-inner {
