@@ -57,8 +57,7 @@
   line-height: 1.25em;
   max-height: 2.5em;
   box-sizing: content-box;
-  word-break: break-all;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .ellipsis3 {
@@ -70,8 +69,7 @@
   line-height: 1.25em;
   max-height: 3.75em;
   box-sizing: content-box;
-  word-break: break-all;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .nowrap {

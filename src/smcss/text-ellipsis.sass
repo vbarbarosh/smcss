@@ -17,8 +17,7 @@
         line-height: 1.25em // fallback
         max-height: 2.5em // fallback
         box-sizing: content-box // fallback
-        word-break: break-all // break loooooooooooong words
-        overflow-wrap: break-word // break loooooooooooong words
+        overflow-wrap: anywhere // break loooooooooooong words, and only them
     @else if ($lines == 3)
         overflow: hidden
         text-overflow: ellipsis
@@ -28,7 +27,6 @@
         line-height: 1.25em // fallback
         max-height: 3.75em // fallback
         box-sizing: content-box // fallback
-        word-break: break-all // break loooooooooooong words
-        overflow-wrap: break-word // break loooooooooooong words
+        overflow-wrap: anywhere // break loooooooooooong words, and only them
     @else
         @error 'Unsupported number of lines'
