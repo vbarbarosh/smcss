@@ -16002,10 +16002,6 @@
   min-width: 100%;
 }
 
-.min-w0p {
-  min-width: 0%;
-}
-
 .min-w1p {
   min-width: 1%;
 }
@@ -16408,10 +16404,6 @@
 
 .max-ww {
   max-width: 100%;
-}
-
-.max-w0p {
-  max-width: 0%;
 }
 
 .max-w1p {
@@ -20826,10 +20818,6 @@
   min-height: 100%;
 }
 
-.min-h0p {
-  min-height: 0%;
-}
-
 .min-h1p {
   min-height: 1%;
 }
@@ -21232,10 +21220,6 @@
 
 .max-hh {
   max-height: 100%;
-}
-
-.max-h0p {
-  max-height: 0%;
 }
 
 .max-h1p {

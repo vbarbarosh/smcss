@@ -592,6 +592,8 @@ const invalid = [
     'text-ellipsis', 'rot90', 'mm15', 'br4-left', 'bp50', 'minAxB', 'tl', 'w', 'ov', 'foo',
     // sizes this property does not take
     'fsa', 'lha', 'bra', 'gapa', 'max-wa', 'p5n', 'w5n', 'max-h-5', 'br5n',
+    // zero takes no unit
+    'w0p', 'max-h0p', 'lh0m',
 ];
 
 describe('smcss', function () {
@@ -645,7 +647,7 @@ describe('sync', function () {
     });
 
     // a list pasted twice hides the one that belongs there: min-h0..100
-    // stood in the place of min-h0p..100p
+    // stood in the place of min-h1p..100p
     it('dist/sm.css has every class once', async function () {
         const css = await fs_read_utf8(fs_path_join(__dirname, '..', 'dist', 'sm.css'));
         const selectors = postcss.parse(css).nodes.filter(v => v.type == 'rule').map(v => v.selector);

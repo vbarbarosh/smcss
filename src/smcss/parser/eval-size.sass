@@ -16,6 +16,10 @@
         @error 'Invalid size [#{$size}] for #{$prop}'
     @if (string.slice($size, -1) == n or string.slice($size, 1, 1) == '-') and not accepts-negative($prop)
         @error 'Invalid size [#{$size}] for #{$prop}'
+    // Zero takes no unit: `0%` is at best the same as `0`, and in a parent with
+    // no height of its own `max-height: 0%` (max-h0p) is no limit at all.
+    @if list.index('0p' '0m' '0%', $size) != null
+        @error 'Invalid size [#{$size}] for #{$prop}: zero takes no unit'
     @if $size == i // fsi
         #{$prop}: inherit
     @else if $size == a // wa
